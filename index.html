@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My CSI205TC Coursework</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-row">
+            <a class="site-name" href="#top">My coursework</a>
+            <nav aria-label="Page sections">
+                <a href="#video">Video streaming</a>
+                <a href="#network">Network analysis</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" id="top">
+        <section class="intro" aria-labelledby="page-title">
+            <p class="module">CSI205TC</p>
+            <h1 id="page-title">My networking coursework</h1>
+            <p>I’m taking Networking and Distributed Computing. One of my assignments was to send a video from one Python program to another.</p>
+        </section>
+
+        <section class="entry" id="video">
+            <h2>Video streaming</h2>
+            <p>I used the same clip for both tests. TCP played all 600 frames. UDP played 599 frames when I added a short pause between groups of packets.</p>
+        </section>
+
+        <section class="entry" id="network">
+            <h2>Network analysis</h2>
+            <p id="host-line" class="host" hidden>Host <code id="site-host"></code></p>
+        </section>
+    </main>
+</body>
+</html>
