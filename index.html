@@ -14,6 +14,7 @@
             <nav aria-label="Page sections">
                 <a href="#video">Video streaming</a>
                 <a href="#network">Network analysis</a>
+                <a href="https://github.com/liuhanyu12345/liuhanyu12345.github.io">GitHub repository ↗</a>
             </nav>
         </div>
     </header>
@@ -22,13 +23,13 @@
         <section class="intro" aria-labelledby="page-title">
             <p class="module">CSI205TC · Networking and Distributed Computing</p>
             <h1 id="page-title">My networking<br class="desktop-break"> coursework</h1>
-            <p>I sent a video between two Python programs, then published this page and traced how my computer reached it.</p>
+            <p>I’m <strong>liuhanyu12345</strong> on GitHub. For CSI205TC, I built a Python video sender and receiver, then used this site to see what happens when my browser connects to a public page.</p>
             <p class="host" id="host-line" hidden>Published host <code id="site-host"></code></p>
         </section>
 
         <section class="entry" id="video" aria-labelledby="video-title">
             <h2 id="video-title">Video streaming</h2>
-            <p>I sent the same clip over TCP and UDP on Windows loopback.</p>
+            <p>I sent the same Big Buck Bunny clip over TCP and UDP on Windows loopback, with both receivers listening on port 50007.</p>
             <div class="results">
                 <article class="result">
                     <h3>TCP</h3>
@@ -38,32 +39,53 @@
                 <article class="result">
                     <h3>UDP</h3>
                     <p class="metric">599 <span>/ 600 frames</span></p>
-                    <p>The receiver assembled numbered chunks and skipped a frame that was missing chunks.</p>
+                    <p>The receiver assembled numbered chunks. It skipped an incomplete frame when the next frame arrived.</p>
                 </article>
             </div>
         </section>
 
         <section class="entry" id="network" aria-labelledby="network-title">
             <h2 id="network-title">Network analysis</h2>
-            <p>After publishing the page on GitHub Pages, I checked the domain, measured the connection and traced the route.</p>
+            <p>I ran these tests against my GitHub Pages site. I used the same IPv4 address for the ping, route trace and Wireshark capture.</p>
             <dl class="network-tests">
                 <div>
-                    <dt>DNS lookup</dt>
+                    <dt>DNS lookup · nslookup</dt>
                     <dd><code>185.199.109.153</code></dd>
-                    <dd>One of four IPv4 addresses returned for this site.</dd>
+                    <dd>The lookup returned four IPv4 and four IPv6 addresses. I chose this IPv4 address for the other tests.</dd>
                 </div>
                 <div>
-                    <dt>Ping</dt>
+                    <dt>Latency · ping</dt>
                     <dd><strong>241 ms</strong> average</dd>
-                    <dd>All four probes received a reply.</dd>
+                    <dd>All four probes received a reply. The round-trip times ranged from 237 to 250 ms.</dd>
                 </div>
                 <div>
-                    <dt>Route trace</dt>
+                    <dt>Route · tracert</dt>
                     <dd><strong>24 hops</strong> to the destination</dd>
-                    <dd>Some intermediate probes timed out.</dd>
+                    <dd>Some intermediate probes timed out. Later hops still replied, including the destination.</dd>
                 </div>
             </dl>
-            <p class="capture-note">In Wireshark, I saw the TCP handshake and the TLS Client Hello carrying this site’s domain name.</p>
+        </section>
+
+        <section class="entry" id="capture" aria-labelledby="capture-title">
+            <h2 id="capture-title">What I saw in Wireshark</h2>
+            <p>The capture contains 74 packets for the selected address on TCP port 443. I used three pieces of evidence to follow the connection.</p>
+            <dl class="network-tests">
+                <div>
+                    <dt>TCP handshake</dt>
+                    <dd>Packets 1–3</dd>
+                    <dd>The browser sent SYN, the server replied with SYN-ACK, and the browser acknowledged it.</dd>
+                </div>
+                <div>
+                    <dt>TLS handshake</dt>
+                    <dd>Packets 4–5</dd>
+                    <dd>The Client Hello carried the site’s hostname. The server followed with its Server Hello.</dd>
+                </div>
+                <div>
+                    <dt>HTTP response</dt>
+                    <dd><code>200 OK</code></dd>
+                    <dd>HTTPS encrypts the page response, so I checked the status separately with curl.</dd>
+                </div>
+            </dl>
         </section>
     </main>
 
