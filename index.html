@@ -8,7 +8,7 @@
     <script src="main.js" defer></script>
 </head>
 <body>
-    <header class="site-header">
+    <header class="site-header" id="top">
         <div class="container header-row">
             <a class="site-name" href="#top">My coursework</a>
             <nav aria-label="Page sections">
@@ -18,22 +18,57 @@
         </div>
     </header>
 
-    <main class="container" id="top">
+    <main class="container">
         <section class="intro" aria-labelledby="page-title">
-            <p class="module">CSI205TC</p>
-            <h1 id="page-title">My networking coursework</h1>
-            <p>I’m taking Networking and Distributed Computing. One of my assignments was to send a video from one Python program to another.</p>
+            <p class="module">CSI205TC · Networking and Distributed Computing</p>
+            <h1 id="page-title">My networking<br class="desktop-break"> coursework</h1>
+            <p>I sent a video between two Python programs, then published this page and traced how my computer reached it.</p>
+            <p class="host" id="host-line" hidden>Published host <code id="site-host"></code></p>
         </section>
 
-        <section class="entry" id="video">
-            <h2>Video streaming</h2>
-            <p>I used the same clip for both tests. TCP played all 600 frames. UDP played 599 frames when I added a short pause between groups of packets.</p>
+        <section class="entry" id="video" aria-labelledby="video-title">
+            <h2 id="video-title">Video streaming</h2>
+            <p>I sent the same clip over TCP and UDP on Windows loopback.</p>
+            <div class="results">
+                <article class="result">
+                    <h3>TCP</h3>
+                    <p class="metric">600 <span>/ 600 frames</span></p>
+                    <p>The receiver used a length field to read each complete JPEG.</p>
+                </article>
+                <article class="result">
+                    <h3>UDP</h3>
+                    <p class="metric">599 <span>/ 600 frames</span></p>
+                    <p>The receiver assembled numbered chunks and skipped a frame that was missing chunks.</p>
+                </article>
+            </div>
         </section>
 
-        <section class="entry" id="network">
-            <h2>Network analysis</h2>
-            <p id="host-line" class="host" hidden>Host <code id="site-host"></code></p>
+        <section class="entry" id="network" aria-labelledby="network-title">
+            <h2 id="network-title">Network analysis</h2>
+            <p>After publishing the page on GitHub Pages, I checked the domain, measured the connection and traced the route.</p>
+            <dl class="network-tests">
+                <div>
+                    <dt>DNS lookup</dt>
+                    <dd><code>185.199.109.153</code></dd>
+                    <dd>One of four IPv4 addresses returned for this site.</dd>
+                </div>
+                <div>
+                    <dt>Ping</dt>
+                    <dd><strong>241 ms</strong> average</dd>
+                    <dd>All four probes received a reply.</dd>
+                </div>
+                <div>
+                    <dt>Route trace</dt>
+                    <dd><strong>24 hops</strong> to the destination</dd>
+                    <dd>Some intermediate probes timed out.</dd>
+                </div>
+            </dl>
+            <p class="capture-note">In Wireshark, I saw the TCP handshake and the TLS Client Hello carrying this site’s domain name.</p>
         </section>
     </main>
+
+    <footer class="container footer">
+        <a href="#top">Back to top ↑</a>
+    </footer>
 </body>
 </html>
